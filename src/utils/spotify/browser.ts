@@ -188,7 +188,7 @@ export class SpotifyTokenHandler {
 		}
 		if (!this.accessToken) return;
 
-const delay = Math.max(
+		const delay = Math.max(
 			this.accessToken.accessTokenExpirationTimestampMs - Date.now() + 100,
 			1000,
 		);
@@ -227,10 +227,12 @@ const delay = Math.max(
 	): Promise<SpotifyToken> {
 		const token = await this.fetchToken(cookies);
 		this.accessToken = token;
-        if(Configuration.logging?.level === "debug"){
+		if (Configuration.logging?.level === "debug") {
 			logs("log", "Spotify token fetched successfully:", {
 				accessToken: `${token.accessToken.slice(0, 20)}...`,
-				expiration: new Date(token.accessTokenExpirationTimestampMs).toISOString(),
+				expiration: new Date(
+					token.accessTokenExpirationTimestampMs,
+				).toISOString(),
 			});
 		}
 		this.setRefreshTimer();
@@ -263,7 +265,7 @@ const delay = Math.max(
 						"--disable-backgrounding-occluded-windows",
 						"--disable-renderer-backgrounding",
 						"--window-size=1920,1080",
-                        "--disable-background-networking",
+						"--disable-background-networking",
 					],
 				};
 				if (executablePath) {
@@ -446,11 +448,7 @@ const delay = Math.max(
 					resolve(json as SpotifyToken);
 				} catch (error) {
 					logs("error", "Failed to process Spotify token response", error);
-					fail(
-						error instanceof Error
-							? error
-							: new Error(String(error)),
-					);
+					fail(error instanceof Error ? error : new Error(String(error)));
 				}
 			};
 
