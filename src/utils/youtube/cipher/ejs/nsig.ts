@@ -160,7 +160,14 @@ export function extract(
 		}
 		const name = node.expression.left;
 		const fn = node.expression.right as ESTree.FunctionExpression;
-		if (name && fn?.body?.body && !fn.async) {
+		if (
+			name &&
+			(name.type === "CallExpression" ||
+				name.type === "Identifier" ||
+				name.type === "MemberExpression") &&
+			fn?.body?.body &&
+			!fn.async
+		) {
 			options.push({
 				name: name,
 				statements: fn.body.body,
@@ -170,7 +177,7 @@ export function extract(
 		for (const declaration of node.declarations) {
 			const name = declaration.id;
 			const fn = declaration.init as ESTree.FunctionExpression;
-			if (name && fn?.body?.body && !fn.async) {
+			if (name && name.type === "Identifier" && fn?.body?.body && !fn.async) {
 				options.push({
 					name: name,
 					statements: fn.body.body,
@@ -180,7 +187,11 @@ export function extract(
 	}
 
 	for (const { name, statements } of options) {
-		if (matchesStructure(statements, { anykey: [asdasd] })) {
+		if (
+			matchesStructure(statements, {
+				anykey: [asdasd],
+			} as DeepPartial<ESTree.Node>)
+		) {
 			return createSolver(name);
 		}
 		if (pool) {
@@ -299,6 +310,21 @@ function findXorValue(
 	return result;
 }
 
+function getCalleeName(callee: ESTree.Node): string | null {
+	if (callee.type === "Identifier") return callee.name;
+	if (
+		callee.type === "MemberExpression" &&
+		callee.property.type === "Identifier"
+	) {
+		return callee.property.name;
+	}
+	if (callee.type === "SequenceExpression") {
+		const last = callee.expressions[callee.expressions.length - 1];
+		return last ? getCalleeName(last) : null;
+	}
+	return null;
+}
+
 function findArgs(
 	allStatements: ESTree.Statement[],
 	name: string,
@@ -309,8 +335,7 @@ function findArgs(
 		if (found) return;
 		if (
 			node.type === "CallExpression" &&
-			node.callee.type === "Identifier" &&
-			node.callee.name === name &&
+			getCalleeName(node.callee) === name &&
 			node.arguments?.length
 		) {
 			const a0 = node.arguments[0];
@@ -432,10 +457,19 @@ function matchPoolSolver(
 		return createSolver(identifier);
 	}
 
-	if (identifier.type === "Identifier" && allStatements) {
-		const args = findArgs(allStatements, identifier.name, found.key);
-		if (args) {
-			return createSolver(identifier, args);
+	if (allStatements) {
+		const name =
+			identifier.type === "Identifier"
+				? identifier.name
+				: identifier.type === "MemberExpression" &&
+						identifier.property.type === "Identifier"
+					? identifier.property.name
+					: null;
+		if (name) {
+			const args = findArgs(allStatements, name, found.key);
+			if (args) {
+				return createSolver(identifier, args);
+			}
 		}
 	}
 
@@ -450,7 +484,7 @@ function matchPoolSolver(
 }
 
 function createSolver(
-	expression: ESTree.Expression,
+	expression: ESTree.Expression | ESTree.Pattern,
 	args?: [number, number] | number[],
 	code?: string,
 ): ESTree.ArrowFunctionExpression {

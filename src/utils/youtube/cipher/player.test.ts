@@ -47,6 +47,34 @@ describe("PlayerScript", () => {
 		expect(script.variant).toBe(PlayerVariant.TV_TCL);
 	});
 
+	it("parses additional TCL, PLASMA_ES6, EMBED, and HOUSE_ES6 variants", () => {
+		expect(
+			PlayerScript.fromUrl(
+				`https://www.youtube.com/s/player/${TEST_PLAYER_ID}/player-plasma-ias-phone-tcl-en_US.vflset/base.js`,
+			).variant,
+		).toBe(PlayerVariant.PHONE_TCL);
+		expect(
+			PlayerScript.fromUrl(
+				`https://www.youtube.com/s/player/${TEST_PLAYER_ID}/player-plasma-es6-tcl-en_US.vflset/base.js`,
+			).variant,
+		).toBe(PlayerVariant.PLASMA_ES6_TCL);
+		expect(
+			PlayerScript.fromUrl(
+				`https://www.youtube.com/s/player/${TEST_PLAYER_ID}/tv-player-es6-tcl.vflset/tv-player-es6-tcl.js`,
+			).variant,
+		).toBe(PlayerVariant.TV_ES6_TCL);
+		expect(
+			PlayerScript.fromUrl(
+				`https://www.youtube.com/s/player/${TEST_PLAYER_ID}/player_embed_es6_tcc.vflset/en_US/base.js`,
+			).variant,
+		).toBe(PlayerVariant.EMBED_ES6_TCC);
+		expect(
+			PlayerScript.fromUrl(
+				`https://www.youtube.com/s/player/${TEST_PLAYER_ID}/house_brand_player_es6.vflset/en_US/base.js`,
+			).variant,
+		).toBe(PlayerVariant.HOUSE_ES6);
+	});
+
 	it("parses PHONE variant", () => {
 		const script = PlayerScript.fromUrl(
 			`https://www.youtube.com/s/player/${TEST_PLAYER_ID}/player-plasma-ias-phone-en_US.vflset/base.js`,

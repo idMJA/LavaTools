@@ -90,7 +90,7 @@ YouTube cipher and authorization settings.
 | `auth` | string | `""` | Authorization password for protected YouTube and key-rotation write endpoints. Empty disables authentication. |
 | `cipherEnabled` | boolean | `true` | Service-level switch for cipher endpoints; only used when `[enabled].cipher` is omitted. |
 | `botguardEnabled` | boolean | `true` | Service-level switch for BotGuard endpoints; only used when `[enabled].botguard` is omitted. |
-| `overridePlayerVariant` | string | `"IAS"` | Enforces a specific player variant. Options: `"IAS"`, `"IAS_TCC"`, `"IAS_TCE"`, `"IAS_TCL"`, `"ES5"`, `"ES6"`, `"ES6_TCC"`, `"ES6_TCE"`, `"ES6_TCL"`, `"TV"`, `"TV_ES6"`, `"TV_TCL"`, `"PHONE"`, `"EMBED"`, `"EMBED_ES6"`, `"EMBED_TCL"`, `"EMBED_ES6_TCL"`, `"HOUSE"`. |
+| `overridePlayerVariant` | string | `"IAS"` | Enforces a specific player variant. Options: `"IAS"`, `"IAS_TCC"`, `"IAS_TCE"`, `"IAS_TCL"`, `"ES5"`, `"ES6"`, `"ES6_TCC"`, `"ES6_TCE"`, `"ES6_TCL"`, `"TV"`, `"TV_TCC"`, `"TV_TCE"`, `"TV_TCL"`, `"TV_ES6"`, `"TV_ES6_TCC"`, `"TV_ES6_TCE"`, `"TV_ES6_TCL"`, `"PHONE"`, `"PHONE_TCC"`, `"PHONE_TCE"`, `"PHONE_TCL"`, `"PLASMA_ES6"`, `"PLASMA_ES6_TCC"`, `"PLASMA_ES6_TCE"`, `"PLASMA_ES6_TCL"`, `"EMBED"`, `"EMBED_TCC"`, `"EMBED_TCE"`, `"EMBED_TCL"`, `"EMBED_ES6"`, `"EMBED_ES6_TCC"`, `"EMBED_ES6_TCE"`, `"EMBED_ES6_TCL"`, `"HOUSE"`, `"HOUSE_ES6"`. |
 | `overridePlayerId` | string | `""` | Enforces a specific YouTube player script ID (e.g. `"44899b31"`), or empty to follow requested player. |
 
 > **Note:** `youtube.enabled` is accepted by the schema for compatibility but is not evaluated by the server. Use `cipherEnabled` / `botguardEnabled` or the `[enabled]` table instead.
