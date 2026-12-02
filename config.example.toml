@@ -22,6 +22,10 @@ filePath = "./logs/app.log"
 # Method to fetch anonymous token: "api" (direct) or "browser"
 fetchMethod = "api"
 
+[discord]
+enabled = false # If you leave it set to “false,” Discord logs will not be enabled; if you set it to “true,” be sure to configure: DISCORD_WEBHOOK_URL
+webhooks = ""
+
 [youtube]
 # Authentication password for LavaTools API (leave empty to disable auth)
 auth = ""
