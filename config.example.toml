@@ -23,7 +23,7 @@ filePath = "./logs/app.log"
 fetchMethod = "api"
 
 [discord]
-enabled = false # If you leave it set to “false,” Discord logs will not be enabled; if you set it to “true,” be sure to configure: DISCORD_WEBHOOK_URL
+enabled = false # If you leave it set to “false,” Discord logs will not be enabled; if you set it to “true,” be sure to configure: webhooks
 webhooks = ""
 
 [youtube]
