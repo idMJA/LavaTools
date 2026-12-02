@@ -42,7 +42,7 @@ export class DiscordWebhook {
                             },
                             {
                                 name: "Status",
-                                value: success ? “Success”: “Failure”,
+                                value: success ? "Success" : "Failure",
                                 inline: true
                             }
                         ],
