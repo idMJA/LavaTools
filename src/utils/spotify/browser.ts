@@ -209,9 +209,9 @@ export class SpotifyTokenHandler {
 					this.refreshFailures = 0;
 					void DiscordWebhook.log({
                         service: "Spotify",
-                        action: "Token regeneration",
+                        action: "Request token",
                         status: "success",
-                        details: "Renouvellement du token effectué."
+                        details: "Token renewal completed."
                      });
 					logs("info", "Spotify token auto-refreshed successfully");
 				} catch (err) {
