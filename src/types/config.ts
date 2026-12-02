@@ -93,6 +93,12 @@ interface YouTubeConfig {
 	botguard?: BotGuardConfig;
 }
 
+
+interface DiscordConfig {
+    enabled?: boolean;
+    webhooks?: string;
+}
+
 /**
  * Server configuration settings.
  */
@@ -121,6 +127,8 @@ export interface KiyomiConfiguration {
 	};
 
 	enabled?: FeaturesConfig;
+
+	discord?: DiscordConfig;
 
 	spotify: SpotifyConfig;
 
