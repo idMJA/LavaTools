@@ -48,9 +48,9 @@ export async function resolveUrl(
 	);
 	void DiscordWebhook.log({
     service: "YouTube",
-    action: "Déchiffrement de l'URL",
+    action: "URL Decoding",
     status: "success",
-    details: "URL résolue avec succès via le player : " + resolvedPlayer.toUrl() + " [variant: " + resolvedPlayer.variant + "]"
+    details: "URL successfully resolved via the player : " + resolvedPlayer.toUrl() + " [variant: " + resolvedPlayer.variant + "]"
    });
 
 	const response: ResolveUrlResponse = {
