@@ -16,6 +16,7 @@ import type {
 import { logs, Semaphore } from "#kiyomi/utils";
 import { resolveSpotifyUrl } from "./resolver";
 import { getArtistTopTracksMetadata, searchSpotifyTracks } from "./search";
+import { DiscordWebhook } from "../discord-webhook";
 
 export class SpotifyTokenHandler {
 	private semaphore = new Semaphore();
@@ -96,6 +97,13 @@ export class SpotifyTokenHandler {
 				"info",
 				`Handled Spotify Token request (force: ${isForce}) in ${elapsed}ms`,
 			);
+
+			void DiscordWebhook.log({
+        service: "Spotify",
+        action: "Request token",
+        status: "success",
+        details: `Handled Spotify Token request (force: ${isForce}) in ${elapsed}ms`
+    });
 			return this.accessToken as SpotifyToken;
 		}
 
@@ -192,12 +200,19 @@ export class SpotifyTokenHandler {
 			this.accessToken.accessTokenExpirationTimestampMs - Date.now() + 100,
 			1000,
 		);
+
 		const scheduleRefresh = (nextDelay: number): void => {
 			this.refreshTimeout = setTimeout(async () => {
 				const release = await this.semaphore.acquire();
 				try {
 					this.accessToken = await this.fetchToken();
 					this.refreshFailures = 0;
+					void DiscordWebhook.log({
+                        service: "Spotify",
+                        action: "Token regeneration",
+                        status: "success",
+                        details: "Renouvellement du token effectué."
+                     });
 					logs("info", "Spotify token auto-refreshed successfully");
 				} catch (err) {
 					this.refreshFailures++;
@@ -210,6 +225,12 @@ export class SpotifyTokenHandler {
 						`Failed to auto-refresh Spotify token (attempt ${this.refreshFailures}). Retrying in ${retryDelay / 1000}s`,
 						err,
 					);
+					void DiscordWebhook.log({
+                       service: "Spotify",
+                       action: "Token regeneration",
+                       status: "failed",
+                       details:`Failed to auto-refresh Spotify token (attempt ${this.refreshFailures}). Retrying in ${retryDelay / 1000}s`
+         		   });
 					scheduleRefresh(retryDelay);
 					return;
 				} finally {
