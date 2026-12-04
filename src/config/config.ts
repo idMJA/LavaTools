@@ -84,6 +84,7 @@ function validateConfig(config: Partial<KiyomiConfiguration>): void {
 
 	validateNodes(config.nodes, "nodes");
 	validateNodes(config.rotation?.nodes, "rotation.nodes");
+	validateDiscordConfig(config);
 	const rotation = config.rotation;
 	for (const [name, value] of Object.entries({
 		interval: rotation?.interval,
@@ -130,6 +131,17 @@ function validateNodes(
 	}
 }
 
+function validateDiscordConfig(config: Partial<KiyomiConfiguration>): void {
+	if (!config.discord) {
+		throw new Error("Invalid config: [discord] table is missing");
+	}
+	if (typeof config.discord.enabled !== "boolean") {
+		throw new Error(
+			`Invalid config: discord.enabled must be a boolean, received "${config.discord.enabled}"`,
+		);
+	}
+}
+
 function normalizeConfig(
 	config: Partial<KiyomiConfiguration>,
 ): KiyomiConfiguration {
@@ -137,6 +149,7 @@ function normalizeConfig(
 		...config,
 		server: { ...DEFAULT_SERVER, ...config.server },
 		logging: { ...DEFAULT_LOGGING, ...config.logging },
+		discord: { enabled: false, ...config.discord },
 		spotify: { fetchMethod: "api", ...config.spotify },
 		youtube: {
 			auth: "",

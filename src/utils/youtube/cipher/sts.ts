@@ -1,5 +1,6 @@
 import type { StsRequest, StsResponse } from "#kiyomi/types";
 import { fetchPlayer, getPlayerScript, logs, stsCache } from "#kiyomi/utils";
+import { DiscordWebhook } from "../../discord-webhook";
 
 function normalizePlayerUrl(playerUrl: string): string {
 	try {
@@ -24,6 +25,12 @@ export async function getSts(
 			"info",
 			`Extracted STS (${cachedSts}) from cache for player: ${player_url}`,
 		);
+		void DiscordWebhook.log({
+						service: "YouTube",
+						action: "STS Extraction",
+						status: "success",
+						details:`SExtracted STS (${cachedSts}) from cache for player: ${player_url}`
+		});
 		return { sts: cachedSts, cacheHit: true };
 	}
 
@@ -40,6 +47,12 @@ export async function getSts(
 			"info",
 			`Extracted STS (${sts}) from player script: ${resolvedPlayer.toUrl()} [variant: ${resolvedPlayer.variant}]`,
 		);
+		void DiscordWebhook.log({
+						service: "YouTube",
+						action: "STS Extraction",
+						status: "success",
+						details:`Successfully extracted STS for player: ${resolvedPlayer.toUrl()} [variant: ${resolvedPlayer.variant}]`
+		});
 		return { sts, cacheHit: false };
 	} else {
 		throw new Error("Timestamp not found in player script");

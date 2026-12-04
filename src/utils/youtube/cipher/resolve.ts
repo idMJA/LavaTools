@@ -1,5 +1,6 @@
 import type { ResolveUrlRequest, ResolveUrlResponse } from "#kiyomi/types";
 import { getPlayerScript, getSolvers, logs } from "#kiyomi/utils";
+import { DiscordWebhook } from "../../discord-webhook";
 
 export async function resolveUrl(
 	request: ResolveUrlRequest,
@@ -45,6 +46,12 @@ export async function resolveUrl(
 		"info",
 		`Resolved YouTube stream URL via player: ${resolvedPlayer.toUrl()} [variant: ${resolvedPlayer.variant}]`,
 	);
+	void DiscordWebhook.log({
+    service: "YouTube",
+    action: "URL Decoding",
+    status: "success",
+    details: "URL successfully resolved via the player : " + resolvedPlayer.toUrl() + " [variant: " + resolvedPlayer.variant + "]"
+   });
 
 	const response: ResolveUrlResponse = {
 		resolved_url: url.toString(),

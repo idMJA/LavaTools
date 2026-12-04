@@ -55,6 +55,12 @@ async function main() {
 		process.exit(1);
 	}
 
+if(!Configuration.discord?.enabled){
+		logs("info", "Discord webhook logging is disabled in config.toml");
+	} else {
+		logs("info", "Discord webhook logging is enabled.");
+	}
+	
 	await startServer(spotifyClient);
 
 	const gcInterval = setInterval(
