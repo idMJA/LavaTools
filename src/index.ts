@@ -57,6 +57,8 @@ async function main() {
 
 if(!Configuration.discord?.enabled){
 		logs("info", "Discord webhook logging is disabled in config.toml");
+	} else {
+		logs("info", "Discord webhook logging is enabled.");
 	}
 	
 	await startServer(spotifyClient);
